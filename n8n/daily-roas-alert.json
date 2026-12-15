@@ -1,0 +1,89 @@
+{
+  "name": "Daily ROAS check to Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "0 8 * * *" }]
+        }
+      },
+      "id": "b2e1d9f3-2c22-4d02-8b20-000000000001",
+      "name": "Every day at 8 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "url": "https://YOUR-APP.vercel.app/api/metrics?days=7",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-api-key", "value": "PASTE_YOUR_APP_API_KEY_HERE" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2e1d9f3-2c22-4d02-8b20-000000000002",
+      "name": "Get last 7 days",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d1",
+              "leftValue": "={{ $json.alert }}",
+              "rightValue": "",
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2e1d9f3-2c22-4d02-8b20-000000000003",
+      "name": "ROAS too low?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "PASTE_YOUR_SLACK_INCOMING_WEBHOOK_URL_HERE",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.message }) }}",
+        "options": {}
+      },
+      "id": "b2e1d9f3-2c22-4d02-8b20-000000000004",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, -80]
+    }
+  ],
+  "connections": {
+    "Every day at 8 AM": {
+      "main": [[{ "node": "Get last 7 days", "type": "main", "index": 0 }]]
+    },
+    "Get last 7 days": {
+      "main": [[{ "node": "ROAS too low?", "type": "main", "index": 0 }]]
+    },
+    "ROAS too low?": {
+      "main": [[{ "node": "Post to Slack", "type": "main", "index": 0 }], []]
+    }
+  },
+  "settings": { "executionOrder": "v1", "timezone": "Asia/Manila" },
+  "pinData": {}
+}

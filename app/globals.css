@@ -1,0 +1,408 @@
+:root {
+  --bg: #f5f3ec;
+  --card: #fffdf8;
+  --ink: #14201b;
+  --muted: #5a6962;
+  --line: #ddd9cc;
+  --accent: #0f6b4f;
+  --accent-soft: #dff0e8;
+  --warn: #9a4a07;
+  --warn-soft: #fbe8d0;
+  --bad: #a3262a;
+  --bad-soft: #f9dddf;
+  --spend: #c2620a;
+  --radius: 14px;
+  --serif: ui-serif, Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+/* Header */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.badge.live {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.tabs {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+}
+
+.tabs a {
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tabs a:hover {
+  color: var(--ink);
+}
+
+.tabs a[aria-current="page"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Cards and sections */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+section {
+  margin-top: 22px;
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 20px;
+  letter-spacing: -0.005em;
+}
+
+.hint {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* KPI grid */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px;
+}
+
+.kpi .label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kpi .value {
+  margin: 6px 0 4px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi .note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.delta {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta.good {
+  color: var(--accent);
+}
+
+.delta.bad {
+  color: var(--bad);
+}
+
+.delta.flat {
+  color: var(--muted);
+}
+
+/* Gap callout */
+.gap {
+  margin-top: 14px;
+  border-left: 4px solid var(--spend);
+  display: grid;
+  gap: 4px;
+}
+
+.gap p {
+  margin: 0;
+}
+
+.gap .small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Chart */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+  background: var(--accent);
+}
+
+.legend span.line::before {
+  height: 3px;
+  vertical-align: 3px;
+  background: var(--spend);
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart text {
+  font-family: var(--sans);
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+/* Tables */
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 10px 9px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+th:first-child,
+td:first-child,
+th.l,
+td.l {
+  text-align: left;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.platform {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.chip.ok {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.chip.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.chip.bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.chip.muted {
+  background: #ece9de;
+  color: var(--muted);
+}
+
+/* Attention list */
+.attention ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.attention li {
+  margin: 4px 0;
+}
+
+.allgood {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Pipeline */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.step {
+  flex: 1 1 130px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.step strong {
+  display: block;
+  font-size: 13px;
+}
+
+.step span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.step.next {
+  border-style: dashed;
+  background: transparent;
+}
+
+.arrow {
+  align-self: center;
+  color: var(--muted);
+}
+
+.foot {
+  margin-top: 26px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.foot p {
+  margin: 4px 0;
+}
+
+.error {
+  border-left: 4px solid var(--bad);
+}
+
+.error code {
+  display: block;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bad-soft);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .arrow {
+    display: none;
+  }
+  .kpi .value {
+    font-size: 24px;
+  }
+}

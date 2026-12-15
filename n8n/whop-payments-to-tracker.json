@@ -1,0 +1,101 @@
+{
+  "name": "Whop payments to ROAS tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whop-payments",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1f0c8e2-1b11-4c01-9a10-000000000001",
+      "name": "Whop webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "7b1d2c1e-4f5a-4c55-9e10-000000000001"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.body.type }}",
+              "rightValue": "payment.",
+              "operator": { "type": "string", "operation": "startsWith" }
+            },
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.body.type }}",
+              "rightValue": "refund.",
+              "operator": { "type": "string", "operation": "startsWith" }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "a1f0c8e2-1b11-4c01-9a10-000000000002",
+      "name": "Payment or refund event?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR-APP.vercel.app/api/webhooks/whop",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-api-key", "value": "PASTE_YOUR_APP_API_KEY_HERE" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {}
+      },
+      "id": "a1f0c8e2-1b11-4c01-9a10-000000000003",
+      "name": "Send to tracker",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, -80]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"ok\": true }",
+        "options": {}
+      },
+      "id": "a1f0c8e2-1b11-4c01-9a10-000000000004",
+      "name": "Reply OK to Whop",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [720, 0]
+    }
+  ],
+  "connections": {
+    "Whop webhook": {
+      "main": [[{ "node": "Payment or refund event?", "type": "main", "index": 0 }]]
+    },
+    "Payment or refund event?": {
+      "main": [
+        [{ "node": "Send to tracker", "type": "main", "index": 0 }],
+        [{ "node": "Reply OK to Whop", "type": "main", "index": 0 }]
+      ]
+    },
+    "Send to tracker": {
+      "main": [[{ "node": "Reply OK to Whop", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}
