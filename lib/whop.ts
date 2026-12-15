@@ -88,12 +88,16 @@ export function normalizeWhopEvent(event: unknown): NormalizedEvent {
   const id = typeof data.id === "string" ? data.id : "";
   if (!id) return { kind: "ignored", reason: "payment event without an id" };
 
-  // Use the USD value when the customer paid in another currency, and scale refunds and fees to match.
+  // Use the USD value when the customer paid in another currency.
+  // Tax is collected for the government, so it is neither revenue nor a fee.
   const total = money(data.total);
   const usdTotal = money(data.usd_total);
   const scale = usdTotal > 0 && total > 0 ? usdTotal / total : 1;
-  const amount = r2(usdTotal > 0 ? usdTotal : total);
-  const refunded = r2(money(data.refunded_amount) * scale);
+  const gross = usdTotal > 0 ? usdTotal : total;
+  // data.tax is an object like { amount: { amount: "11.64" } }, which money() unwraps.
+  const amount = r2(Math.max(0, gross - money(data.tax) * scale));
+  const preTaxShare = gross > 0 ? amount / gross : 1;
+  const refunded = r2(money(data.refunded_amount) * scale * preTaxShare);
   const afterFees = data.amount_after_fees == null ? null : money(data.amount_after_fees) * scale;
   const status = statusFor(type, amount, refunded);
   if (!status) return { kind: "ignored", reason: `event type "${type}" is not tracked` };
@@ -107,7 +111,9 @@ export function normalizeWhopEvent(event: unknown): NormalizedEvent {
   const campaign = typeof campaignRaw === "string" && campaignRaw.trim() ? campaignRaw.trim() : null;
 
   const product = asObj(data.product);
+  const lineItem = asObj(Array.isArray(data.line_items) ? data.line_items[0] : null);
   const productName =
+    (typeof lineItem.product_title === "string" && lineItem.product_title) ||
     (typeof product.title === "string" && product.title) ||
     (typeof data.product_id === "string" && data.product_id) ||
     null;
