@@ -1,18 +1,18 @@
 {
-  "id": "msg_test_0001",
+  "id": "msg_test_0002",
   "api_version": "v1",
-  "timestamp": "2026-12-15T02:30:00Z",
+  "timestamp": "2026-12-15T04:05:00Z",
   "type": "payment.succeeded",
   "data": {
-    "id": "pay_test_0001",
+    "id": "pay_test_0002",
     "status": "paid",
     "currency": "usd",
     "total": { "amount": "97.00", "currency": "usd" },
     "amount_after_fees": { "amount": "93.56", "currency": "usd" },
     "refunded_amount": { "amount": "0.00", "currency": "usd" },
     "product_id": "prod_test_course",
-    "paid_at": "2026-12-15T02:30:00Z",
-    "created_at": "2026-12-15T02:29:40Z",
-    "metadata": { "utm_campaign": "meta_cold_webinar" }
+    "paid_at": "2026-12-15T04:05:00Z",
+    "created_at": "2026-12-15T04:04:40Z",
+    "metadata": { "utm_campaign": "google_search" }
   }
 }
